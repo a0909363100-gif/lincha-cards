@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>林產學字卡複習</title>
+<meta name="lcx-pwa" content="1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b4734">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="林產學字卡">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1612);--ink:light-dark(#16211b,#e4ece7);--mut:light-dark(#5a6a61,#98ab9f);
+--line:light-dark(#dce4de,#26352d);--soft:light-dark(#f1f5f2,#15201a);--card:light-dark(#ffffff,#141e18);
+--wood:light-dark(#f7f1e6,#1c1913);--g:#1b4734;--gt:light-dark(#2b6f4d,#6cc093);--g3:light-dark(#d5e9dc,#1f3d2e);
+--ac:light-dark(#e2560b,#ff8b42);--r1:light-dark(#c62828,#ff6b6b);--r2:light-dark(#b86200,#f5a524);
+--r3:light-dark(#2b8a3e,#58cf73);--r4:light-dark(#0b6e80,#3bc9db);
+--sf:"Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+a{color:var(--gt)}
+h1,h2,h3{line-height:1.2}
+b{font-weight:700}
+sub,sup{font-size:.72em;line-height:0}
+/* header */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(8px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));min-height:56px;background:var(--g);color:#fff}
+.logo{font:700 20px/1 var(--sf);color:#fff;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:2px;margin-inline-start:auto}
+.top nav a{color:#cfe3d6;text-decoration:none;padding:8px 13px;border-radius:999px;font-size:15px;white-space:nowrap}
+.top nav a[aria-current]{background:#ffffff26;color:#fff;font-weight:700}
+.sync{display:flex;align-items:center;gap:6px;font-size:13px;color:#cfe3d6;white-space:nowrap;background:none;border:0;padding:6px 0}
+.sync i{width:8px;height:8px;border-radius:50%;background:#9aa;flex:none}
+.sync[data-s=ok] i{background:#7be0a4}.sync[data-s=saving] i,.sync[data-s=wait] i{background:#ffd166}
+.sync[data-s=err] i,.sync[data-s=retry] i,.sync[data-s=full] i{background:#ff8a80}
+.bnav{display:none}
+@media(max-width:899px){
+ .top nav{display:none}.sync{margin-inline-start:auto}
+ .bnav{position:fixed;inset:auto 0 0 0;z-index:30;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bnav a{min-height:54px;display:grid;place-items:center;font-size:14px;color:var(--mut);text-decoration:none}
+ .bnav a[aria-current]{color:var(--gt);font-weight:700;box-shadow:inset 0 3px 0 var(--gt)}
+ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+section.band{padding:28px 0}
+.band+.band{padding-top:4px}
+h2.sec{font:700 22px/1.25 var(--sf);margin:0 0 4px}
+.lede{color:var(--mut);margin:0 0 16px;font-size:15px}
+/* hero */
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;gap:22px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;color:#b9d6c4;margin:0}
+.hero h1{font:700 clamp(30px,6.2vw,48px)/1.08 var(--sf);margin:8px 0 14px;color:#fff}
+.hero h1 em{font-style:normal;color:#ffb27a}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-size:17px;font-weight:700;text-decoration:none}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;border:1.5px solid #ffffff80;background:transparent;color:#fff;font-size:16px;font-weight:500;text-decoration:none}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hstat{background:#ffffff14;border-radius:12px;padding:12px 12px 10px}
+.hstat b{display:block;font:700 30px/1.05 var(--sf);color:#fff}
+.hstat span{font-size:13px;color:#cfe3d6}
+.hstat button{background:none;border:0;color:#ffd0ad;padding:0;font-size:13px;text-decoration:underline}
+.resume{margin-top:14px;background:#ffffff1f;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.resume button{margin-inline-start:auto;background:#fff;color:var(--g);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+/* 40 question map */
+.qmap{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:6px}
+.qmap .yh,.qmap .ch{font-size:13px;color:var(--mut);display:flex;align-items:center}
+.qmap .ch{justify-content:center}
+.qc{--m:0;border:1px solid var(--line);border-radius:10px;min-height:58px;padding:6px 8px;text-align:start;display:flex;flex-direction:column;justify-content:center;
+ background:color-mix(in srgb,var(--gt) calc(var(--m)*78%),var(--soft));color:var(--ink);line-height:1.25}
+.qc[data-dark]{color:#fff;border-color:transparent}
+.qc small{font-size:11.5px;opacity:.85}
+.qc b{font-size:14px;font-weight:700}
+a.qc{text-decoration:none}
+a.qc:hover{border-color:var(--gt)}
+.cite{display:block;margin-top:3px;font-size:12px;color:var(--mut)}
+@media(max-width:600px){.qmap{grid-template-columns:34px repeat(4,minmax(0,1fr));gap:4px}.qmap .yh,.qmap .ch{font-size:12px}.qc{min-height:54px;padding:5px 6px;border-radius:8px}.qc b{font-size:12.5px;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}.qc small{font-size:10.5px}}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--soft),var(--gt))}
+/* chips & quick buttons */
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.qb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:start;min-height:64px}
+.qb b{display:block;font-size:16px}
+.qb span{font-size:13px;color:var(--mut)}
+.qb .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.kw{display:inline-block;font-size:13.5px;padding:1px 9px;margin:2px 4px 2px 0;border-radius:6px;background:var(--wood);color:light-dark(#6b4a1f,#e3c99b);font-weight:500}
+.tg{font-style:normal;font-weight:700;display:inline-block;min-width:1.5em;text-align:center;border-radius:4px;margin:0 3px 0 1px;font-size:.85em;padding:0 3px;background:var(--g3);color:var(--gt)}
+.tg[data-k=卓]{background:light-dark(#f3e3cf,#3a2c1a);color:light-dark(#8a5a1e,#e9b877)}
+.tg[data-k=補]{background:light-dark(#e6e8ee,#2a2f3a);color:light-dark(#4a5368,#b8c1d6)}
+.src{font-size:12.5px;color:var(--mut)}
+/* chapter progress */
+.chl{display:grid;gap:8px}
+.chr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.chr h3{margin:0;font-size:16px;font-weight:700;font-family:inherit}
+.chr h3 small{font-weight:400;color:var(--mut);font-size:13px;margin-inline-start:6px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--soft);grid-column:1/-1}
+.bar i{display:block;height:100%}
+.bar .m{background:var(--gt)}.bar .l{background:color-mix(in srgb,var(--gt) 40%,var(--soft))}
+.chr .act{display:flex;gap:6px}
+.sbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-size:14px}
+.sbtn.pri{background:var(--gt);border-color:var(--gt);color:#fff;font-weight:700}
+/* activity bars */
+.acts{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:120px;border-bottom:1px solid var(--line)}
+.acts div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.acts i{display:block;background:var(--gt);border-radius:3px 3px 0 0;min-height:2px}
+.acts i.bad{background:var(--r2);border-radius:0}
+.acts span{position:absolute;top:-2px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.alab{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mut);text-align:center;margin-top:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* session list */
+.sl{list-style:none;margin:0;padding:0}
+.sl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sl li b{font-weight:700}
+.sl .g{font-size:13px;color:var(--mut)}
+.rg{display:inline-flex;gap:6px;font-size:13px}
+.rg i{font-style:normal}
+.c1{color:var(--r1)}.c2{color:var(--r2)}.c3{color:var(--r3)}.c4{color:var(--r4)}
+/* study */
+.study{max-width:860px;margin:0 auto;padding:12px 16px 24px}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prog{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gt);transition:width .25s}
+.cnt{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.xbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-size:14px}
+.fc{--dc:var(--gt);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--dc);border-radius:16px;padding:18px 18px 20px;box-shadow:0 1px 2px #0000000d,0 8px 24px #0000000a;min-height:300px;cursor:pointer;transform-origin:50% 50%}
+.fc.back{cursor:default;background:linear-gradient(var(--card),var(--card)) padding-box}
+.fc.flipo{animation:fo .14s ease-in forwards}.fc.flipi{animation:fi .16s ease-out}
+@keyframes fo{to{transform:perspective(900px) rotateY(90deg)}}
+@keyframes fi{from{transform:perspective(900px) rotateY(-90deg)}}
+@media (prefers-reduced-motion:reduce){.fc.flipo,.fc.flipi{animation:none}}
+.fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fh .deck{font-size:13px;font-weight:700;color:var(--dc)}
+.star{margin-inline-start:auto;border:0;background:none;font-size:22px;line-height:1;min-width:44px;min-height:44px;color:var(--mut)}
+.star[aria-pressed=true]{color:#f2a900}
+.qtext{font:700 clamp(19px,3.4vw,23px)/1.6 var(--sf);margin:4px 0 12px}
+.big{font-size:clamp(20px,3.6vw,25px);font-weight:700;line-height:1.5;margin:8px 0 10px}
+.prompt{color:var(--mut);font-size:14.5px;border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.hint{background:var(--wood);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}
+.hint p{margin:2px 0}
+.ans{border-top:2px solid var(--line);margin-top:14px;padding-top:12px}
+.qmini{font-size:14.5px;color:var(--mut);margin:0}
+.ans p{margin:6px 0}
+.ans .small,.rd .small{font-size:14.5px;color:light-dark(#3d4c44,#c3d3c9);background:var(--soft);border-radius:8px;padding:6px 10px}
+.arrow{text-align:center;color:var(--mut);margin:0!important;line-height:1.2}
+.note{background:light-dark(#fff4e6,#2b2013);border-inline-start:4px solid var(--ac);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.concl{background:var(--g3);border-radius:10px;padding:10px 14px;margin:12px 0 4px}
+.concl b.lb{display:block;font-size:13px;color:var(--gt)}
+.plan{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px;margin:8px 0}
+.plan b{color:var(--gt);font-size:13px;display:block}
+.sk{list-style:none;padding:0;margin:8px 0}
+.sk li{padding:8px 0;border-bottom:1px solid var(--line)}
+.sk li:last-child{border:0}
+.sk .h{font-weight:700;display:block;margin-bottom:2px}
+.figbox{margin:10px 0;text-align:center}
+.figbox img{max-width:100%;height:auto;border-radius:8px;background:#fff;border:1px solid var(--line);cursor:zoom-in}
+.figbox figcaption{font-size:13.5px;color:var(--mut);margin-top:4px;text-align:start}
+:root[data-theme=dark] .figbox img{filter:invert(.92) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .figbox img{filter:invert(.92) hue-rotate(180deg)}}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:start}
+th{background:var(--soft);font-weight:700}
+tr.hl td{background:light-dark(#fff4e6,#2b2013)}
+dl.rowd{margin:6px 0;display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr);gap:6px 12px}
+dl.rowd dt{font-weight:700;color:var(--gt);font-size:14.5px}
+dl.rowd dd{margin:0}
+details.more{margin-top:10px}
+details.more summary{cursor:pointer;color:var(--gt);font-weight:500;min-height:44px;display:flex;align-items:center}
+.rbar{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin-top:12px}
+@media(max-width:899px){.rbar{bottom:calc(54px + env(safe-area-inset-bottom))}}
+.rbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rbtns button{border:0;border-radius:12px;min-height:58px;color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:4px}
+.rbtns small{display:block;font-weight:400;font-size:12px;opacity:.9}
+.rb1{background:var(--r1)}.rb2{background:var(--r2)}.rb3{background:var(--r3)}.rb4{background:var(--r4)}
+.fbtns{display:flex;gap:8px}
+.fbtns .bhint{flex:1 1 0}.fbtns .bflip{flex:2 1 0}
+.fbtns button:disabled{opacity:.45;cursor:default}
+.fbtns button{min-height:56px;border-radius:12px;font-size:17px;font-weight:700}
+.bflip{background:var(--g);color:#fff;border:0}
+.bhint{background:var(--card);border:1.5px solid var(--line)}
+.links{display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:14px}
+.links button{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:40px;padding:0 4px}
+.links button:disabled{opacity:.4;text-decoration:none}
+.keys{font-size:12.5px;color:var(--mut);text-align:center;margin-top:2px}
+@media(max-width:899px){.keys{display:none}}
+.done{text-align:center;padding:30px 0}
+.done h2{font:700 30px/1.2 var(--sf);margin:0 0 8px}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:480px;margin:18px auto}
+.tally div{border-radius:12px;padding:10px;background:var(--soft)}
+.tally b{display:block;font:700 26px/1.1 var(--sf)}
+/* lists */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.seg button{border:0;background:var(--card);min-height:42px;padding:0 16px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--gt);color:#fff;font-weight:700}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ql a{display:grid;grid-template-columns:64px minmax(0,1fr) 54px;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.ql .yn{font-weight:700;color:var(--gt);font-size:15px}
+.ql .t{font-weight:500}
+.ql .t small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.mini{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--gt)}
+.grp{font:700 17px/1.3 var(--sf);margin:22px 0 8px;color:var(--gt)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.figs button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;text-align:start;display:flex;flex-direction:column;gap:6px}
+.figs img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:6px}
+.figs span{font-size:14px;font-weight:500}
+.figs small{color:var(--mut);font-size:12.5px}
+input[type=search],input[type=text],input[type=number],input[type=date],select,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:46px;padding:8px 12px;font-size:16px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.res{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.res button{width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}
+.res b{display:block;font-weight:700}
+.res span{font-size:14px;color:var(--mut)}
+mark{background:light-dark(#ffe8cc,#5a3a12);color:inherit;border-radius:3px;padding:0 1px}
+/* question & reading pages */
+.doc{max-width:980px;margin:0 auto;padding:18px 16px 30px}
+.crumb{font-size:14px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb a{color:var(--mut)}
+.doc h1{font:700 clamp(26px,5vw,36px)/1.2 var(--sf);margin:10px 0 12px}
+.qbox{border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px;font:700 17px/1.75 var(--sf);background:var(--card)}
+.secs{margin-top:10px}
+.sec{border-top:1px solid var(--line);padding:12px 0}
+.sec h3{font-size:18px;margin:0 0 6px;font-weight:700}
+.rd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--line);padding:12px 0}
+.rd .lc{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.rd .lc .kw{font-size:14px}
+.rd .rc p{margin:6px 0}
+.rd .rc h4{margin:10px 0 4px;font-size:16.5px}
+@media(max-width:700px){.rd{grid-template-columns:minmax(0,1fr)}.rd .lc{flex-direction:row;flex-wrap:wrap}}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pn a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;max-width:48%;font-size:14.5px;color:var(--ink);background:var(--card)}
+.pn a small{display:block;color:var(--mut)}
+/* forms */
+.form{display:grid;gap:18px;max-width:640px}
+.form label.f{display:grid;gap:6px;font-weight:700}
+.form label.f small,.form .hintx{font-weight:400;color:var(--mut);font-size:14px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;background:var(--card);font-weight:400}
+.checks input{width:18px;height:18px;accent-color:var(--gt)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.danger{color:var(--r1);border-color:color-mix(in srgb,var(--r1) 40%,var(--line))}
+/* modal & toast */
+.modal{position:fixed;inset:0;z-index:60;background:#0008;display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--bg);color:var(--ink);border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:18px;position:relative}
+.modal .mx{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+.modal img.zoom{max-width:none;width:100%;background:#fff}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:70;font-size:15px;max-width:90vw}
+/* mock */
+.timer{font:700 40px/1 var(--sf);font-variant-numeric:tabular-nums}
+.mq{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--card)}
+.mq h3{margin:0 0 6px;font-size:16px}
+.ckl{display:grid;gap:6px;margin:10px 0}
+.ckl label{display:flex;gap:8px;align-items:flex-start;font-size:15px;min-height:32px}
+.ckl input{width:20px;height:20px;margin-top:3px;accent-color:var(--gt)}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.years button{min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:17px}
+.empty{color:var(--mut);padding:20px 0}
+.loading{max-width:600px;margin:80px auto;text-align:center;color:var(--mut)}
+.foot{color:var(--mut);font-size:13px;padding:24px 0 30px;border-top:1px solid var(--line);margin-top:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--gt)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<claude-header class="top">
+ <a class="logo" href="#home">林產學字卡</a>
+ <nav aria-label="主選單">
+  <a href="#home" data-nav="home">首頁</a><a href="#study" data-nav="study">複習</a><a href="#bank" data-nav="bank">題庫</a><a href="#read" data-nav="read">讀本</a><a href="#log" data-nav="log">紀錄</a><a href="#prefs" data-nav="prefs">設定</a>
+ </nav>
+ <button class="sync" id="sync" data-s="local" data-act="sync-info" title="進度儲存狀態"><i></i><span>僅存於此裝置</span></button>
+</claude-header>
+<main id="view"><div class="loading">載入題庫中…</div><noscript><style>#view>.loading{display:none}</style><div class="loading">這個檢視器不能執行程式，字卡無法使用。請用 Chrome、Safari 或 Edge 瀏覽器開啟。</div></noscript></main>
+<nav class="bnav" aria-label="主選單">
+ <a href="#home" data-nav="home">首頁</a><a href="#study" data-nav="study">複習</a><a href="#bank" data-nav="bank">題庫</a><a href="#read" data-nav="read">讀本</a><a href="#log" data-nav="log">紀錄</a><a href="#prefs" data-nav="prefs">設定</a>
+</nav>
+<div id="modal"></div>
+<!--DATA-->
+<script>
+{
+/* ───────── helpers ───────── */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = s => esc(s)
+  .replace(/\*\*([林卓補])\*\*/g, '<i class="tg" data-k="$1">$1</i>')
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  .replace(/_\{(.+?)\}/g, '<sub>$1</sub>')
+  .replace(/\^\{(.+?)\}/g, '<sup>$1</sup>')
+  .replace(/~\{(.+?)\}/g, '<small class="cite">$1</small>')
+  .replace(/\n/g, '<br>');
+const plain = s => String(s ?? '').replace(/\*\*/g, '').replace(/~\{(.+?)\}/g, '（$1）').replace(/[_^]\{(.+?)\}/g, '$1');
+const pad = n => String(n).padStart(2, '0');
+const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const dayDate = n => new Date(n * 864e5);
+const dayStr = n => { const d = dayDate(n); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; };
+const mdStr = n => { const d = dayDate(n); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+const ymOf = ts => { const d = new Date(ts); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+const tStr = ts => { const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const durStr = s => s >= 3600 ? `${Math.floor(s / 3600)} 小時 ${Math.round(s % 3600 / 60)} 分` : s >= 60 ? `${Math.round(s / 60)} 分鐘` : `${s} 秒`;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const NUMS = '一二三四';
+const VIEW = $('#view');
+let toastT;
+function toast(msg, ms = 2600) {
+  let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+/* ───────── data ───────── */
+let D, C = {}, Q = {}, T = {}, F = {}, R = {}, CH = [], QCARDS = {}, READ = [];
+const DECK = {
+  q: { n: '考題骨架', c: '#2b7a50', d: '40 題的答題架構' },
+  s: { n: '段落要點', c: '#17808c', d: '每個大標題寫什麼' },
+  f: { n: '必畫圖', c: '#d9590f', d: '考場默畫' },
+  t: { n: '比較表', c: '#8a6234', d: '表格逐列回想' },
+  c: { n: '觀念速記', c: '#56658a', d: '原理、數字、易混、訂正' },
+};
+const DK = Object.keys(DECK);
+async function loadData() {
+  const inl = document.getElementById('lcx-data');
+  if (inl && inl.textContent.length > 100) return JSON.parse(inl.textContent);
+  const res = await fetch('data.json');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+  if (!reader) return res.json();
+  const total = +res.headers.get('content-length') || 0, parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    parts.push(value); got += value.length;
+    const el = $('.loading'); if (el) el.textContent = `載入題庫中… ${Math.round(got / 1024)} KB${total ? ' / ' + Math.round(total / 1024) + ' KB' : ''}`;
+  }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+function index() {
+  for (const c of D.cards) C[c.id] = c;
+  for (const q of D.questions) { Q[q.id] = q; QCARDS[q.id] = []; }
+  for (const t of D.tables) T[t.id] = t;
+  F = D.figs; CH = D.chapters; READ = D.reading;
+  for (const r of READ) R[r.code] = r;
+  for (const c of D.cards) {
+    if (c.qid) QCARDS[c.qid].push(c.id);
+    if (c.d === 'f') for (const q of F[c.fig].qs) QCARDS[q].push(c.id);
+  }
+}
+const chName = n => (CH[n] || {}).short || '';
+const yl = q => `${q.y} ${NUMS[q.n - 1]}`;
+const ylong = q => `${q.y} 年第${NUMS[q.n - 1]}題`;
+
+/* ───────── state & local storage ───────── */
+const LS = 'lcx.v1';
+const DEFCFG = { u: 0, newPerDay: 20, revCap: 300, decks: DK.slice(), order: 'path', exam: '', resetAt: 0 };
+const S = { cards: {}, notes: {}, sessions: {}, cfg: { ...DEFCFG }, dirty: {} };
+let lsOK = true;
+function loadLocal() {
+  try { localStorage.setItem('lcx.t', '1'); localStorage.removeItem('lcx.t'); } catch (e) { lsOK = false; return; }
+  try {
+    const j = JSON.parse(localStorage.getItem(LS) || 'null');
+    if (j && j.v === 1 && j.s) {
+      Object.assign(S.cards, j.s.cards || {}); Object.assign(S.notes, j.s.notes || {});
+      Object.assign(S.sessions, j.s.sessions || {}); Object.assign(S.dirty, j.s.dirty || {});
+      S.cfg = { ...DEFCFG, ...(j.s.cfg || {}) };
+    }
+  } catch (e) { lsOK = false; }
+}
+let saveT;
+function saveLocal() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify({ v: 1, s: S })); } catch (e) { lsOK = false; } }, 200);
+}
+function markDirty(id) { S.dirty[id] = (S.dirty[id] || 0) + 1; saveLocal(); flushSoon(); }
+const docOfCard = id => C[id] ? 'st-c' + C[id].ch : null;
+function touchCard(id) { const d = docOfCard(id); if (d) markDirty(d); }
+function touchSession(s) { markDirty('lg-' + ymOf(s.st)); }
+
+/* ───────── spaced repetition ───────── */
+const IV = [0, 1, 2, 4, 7, 15, 30, 60];
+const isNew = id => { const s = S.cards[id]; return !s || !s.n; };
+function status(id) { const s = S.cards[id]; if (!s || !s.n) return 'new'; return s.b >= 5 ? 'master' : 'learn'; }
+function isWeak(id) { const s = S.cards[id]; return !!(s && s.n && (s.r === 1 || (s.l >= 2 && s.b < 5))); }
+function nextBoxes(id) {
+  const s = S.cards[id] || { b: 0, n: 0 }; const nw = !s.n;
+  return { 2: s.b > 1 ? s.b - 1 : 1, 3: Math.min(7, (s.b || 0) + 1), 4: Math.min(7, nw ? 3 : (s.b || 0) + 2) };
+}
+function ivLabels(id) { const nb = nextBoxes(id); return ['再來一次', '明天', IV[nb[3]] + ' 天後', IV[nb[4]] + ' 天後']; }
+function applyRate(id, g) {
+  const now = Date.now(), today = dayNum();
+  const s = { b: 0, d: today, n: 0, l: 0, r: 0, t: 0, u: 0, s: 0, ...(S.cards[id] || {}) };
+  const nb = nextBoxes(id);
+  if (g === 1) { s.b = 0; s.d = today; s.l++; }
+  else if (g === 2) { s.b = nb[2]; s.d = today + 1; }
+  else { s.b = nb[g]; s.d = today + IV[s.b]; }
+  s.n++; s.r = g; s.t = now; s.u = now;
+  S.cards[id] = s; touchCard(id);
+}
+function toggleStar(id) {
+  const now = Date.now();
+  const s = { b: 0, d: dayNum(), n: 0, l: 0, r: 0, t: 0, u: 0, s: 0, ...(S.cards[id] || {}) };
+  s.s = s.s ? 0 : 1; s.u = now; S.cards[id] = s; touchCard(id); return s.s;
+}
+const starred = id => !!(S.cards[id] && S.cards[id].s);
+
+/* stats */
+function sessionsArr() { return Object.values(S.sessions).filter(s => s && s.st).sort((a, b) => b.st - a.st); }
+function dayAgg() {
+  const m = {};
+  for (const s of Object.values(S.sessions)) {
+    if (!s || !s.st) continue;
+    const d = dayNum(new Date(s.st)), a = m[d] || (m[d] = { c: 0, n: 0, ok: 0, dur: 0 });
+    const g = s.g || [0, 0, 0, 0];
+    a.c += s.c || 0; a.n += s.n || 0; a.ok += (g[2] || 0) + (g[3] || 0); a.dur += s.dur || 0;
+  }
+  return m;
+}
+function streak(m) {
+  let d = dayNum(), k = 0;
+  if (!(m[d] && m[d].c)) d--;
+  while (m[d] && m[d].c) { k++; d--; }
+  return k;
+}
+function qMastery(qid) {
+  const ids = QCARDS[qid]; let sum = 0;
+  for (const id of ids) { const s = S.cards[id]; if (s && s.n) sum += Math.min(s.b, 5) / 5; }
+  return ids.length ? sum / ids.length : 0;
+}
+function countBy(ids) {
+  const r = { new: 0, learn: 0, master: 0, due: 0 }, today = dayNum();
+  for (const id of ids) { const st = status(id); r[st]++; const s = S.cards[id]; if (s && s.n && s.d <= today) r.due++; }
+  return r;
+}
+function dueIds(pool) {
+  const today = dayNum();
+  return pool.filter(c => { const s = S.cards[c.id]; return s && s.n && s.d <= today; })
+    .sort((a, b) => S.cards[a.id].d - S.cards[b.id].d || S.cards[a.id].b - S.cards[b.id].b || a.o - b.o).map(c => c.id);
+}
+const DPRI = { q: 0, f: 1, s: 2, t: 3, c: 4 };
+function newIds(pool, n) {
+  let fresh = pool.filter(c => isNew(c.id));
+  const o = S.cfg.order;
+  if (o === 'random') shuffle(fresh);
+  else if (o === 'skeleton') fresh.sort((a, b) => DPRI[a.d] - DPRI[b.d] || a.o - b.o);
+  else fresh.sort((a, b) => a.o - b.o);
+  return fresh.slice(0, n).map(c => c.id);
+}
+function mix(rev, fresh) {
+  const out = []; let i = 0, j = 0;
+  while (i < rev.length || j < fresh.length) {
+    for (let k = 0; k < 3 && i < rev.length; k++) out.push(rev[i++]);
+    if (j < fresh.length) out.push(fresh[j++]);
+  }
+  return out;
+}
+function todayAgg() { return dayAgg()[dayNum()] || { c: 0, n: 0, ok: 0, dur: 0 }; }
+function dailyPlan() {
+  const pool = D.cards.filter(c => S.cfg.decks.includes(c.d));
+  const due = dueIds(pool).slice(0, S.cfg.revCap);
+  const left = Math.max(0, S.cfg.newPerDay - todayAgg().n);
+  const fresh = newIds(pool, left);
+  return { due, fresh, ids: mix(due, fresh) };
+}
+
+/* ───────── cloud sync (per-person private docs) ───────── */
+const SY = { col: null, ready: false, busy: false, dead: false, timer: null, remote: {}, state: 'local', ft: null };
+// web: opened in Claude or on a plain site; pwa: the installable offline build; file: the single offline file
+const MODE = document.querySelector('meta[name="lcx-pwa"]') ? 'pwa' : location.protocol === 'file:' ? 'file' : 'web';
+const SYTXT = { local: MODE === 'web' ? '僅存於此裝置' : '離線版・存在此裝置', nostore: '無法儲存進度', wait: '連線雲端中…', slow: '雲端較慢，先存在此裝置', ok: '已同步到你的帳號', saving: '同步中…', retry: '同步失敗，稍後重試', err: '雲端暫時無法使用', full: '雲端空間已滿' };
+function storeText() {
+  if (!lsOK && SY.state !== 'ok') return '這個開啟方式無法儲存進度（例如手機的檔案預覽）。請改用 Chrome、Safari 或 Edge 瀏覽器開啟，或在 Claude 裡登入使用。';
+  if (MODE === 'pwa') return '這是可離線使用的版本：題庫、圖片和你的進度都存在這台裝置，沒有網路也能用。它和 Claude 裡的版本進度不互通，要搬移進度請用下面的匯出／匯入。';
+  if (MODE === 'file') return '這是離線版檔案：不用網路就能用，進度存在這個瀏覽器。請固定用同一個瀏覽器打開同一個位置的檔案，並定期匯出備份。';
+  return '在 Claude 登入的狀態下打開，每次評分、星號、筆記與練習紀錄都會自動存到你的帳號（只有你看得到），換手機或電腦打開也會接續進度。顯示「僅存於此裝置」時，進度只存在這個瀏覽器，請定期匯出備份。';
+}
+function setSync(s) {
+  SY.state = s; const b = $('#sync'); if (!b) return;
+  b.dataset.s = s; b.querySelector('span').textContent = SYTXT[s] || s;
+}
+async function initSync() {
+  let cl = window.claude;
+  for (let i = 0; i < 10 && !(cl && typeof cl.use === 'function'); i++) { await new Promise(r => setTimeout(r, 300)); cl = window.claude; }
+  if (!cl || typeof cl.use !== 'function') { setSync('local'); return; }
+  setSync('wait');
+  SY.timer = setTimeout(() => { if (!SY.ready) setSync('slow'); }, 10000);
+  let db = null, user = null, uid = null;
+  try { [db, user] = await Promise.all([cl.use('db'), cl.use('user')]); } catch (e) { }
+  if (db && user) { try { uid = await user.id(); } catch (e) { } }
+  if (!db || !uid) { clearTimeout(SY.timer); setSync('local'); return; }
+  try { SY.col = db.collection('data/users/' + uid); } catch (e) { clearTimeout(SY.timer); setSync('local'); return; }
+  subscribe();
+}
+function subscribe() {
+  let un = null;
+  try {
+    un = SY.col.onSnapshot(snap => {
+      SY.tries = 0;
+      let changed = false;
+      const docs = snap.docs.slice().sort((a, b) => (a.id === 'cfg' ? -1 : 0) - (b.id === 'cfg' ? -1 : 0));
+      for (const d of docs) { const body = d.data(); if (!body) continue; SY.remote[d.id] = body; if (mergeDoc(d.id, body)) changed = true; }
+      if (!snap.metadata.fromCache) {
+        if (!SY.ready) { SY.ready = true; clearTimeout(SY.timer); }
+        // anything this device has that the cloud lacks (first load, or another device overwrote it) gets saved again
+        markLocalNewer();
+        setSync(Object.keys(S.dirty).length ? 'saving' : 'ok');
+        flushSoon(400);
+      }
+      if (changed) { saveLocal(); softRender(); }
+    }, () => {
+      clearTimeout(SY.timer); setSync('err');
+      if (typeof un === 'function') { try { un(); } catch (e) { } }
+      SY.tries = (SY.tries || 0) + 1;
+      if (SY.tries <= 3) setTimeout(subscribe, 15000 * SY.tries);
+    });
+  } catch (e) { clearTimeout(SY.timer); setSync('local'); }
+}
+function mergeDoc(id, b) {
+  let ch = false; const R0 = S.cfg.resetAt || 0;
+  if (id === 'cfg') {
+    if ((b.u || 0) > (S.cfg.u || 0)) {
+      const oldReset = S.cfg.resetAt || 0; const nc = { ...DEFCFG, ...b }; delete nc.v;
+      S.cfg = nc; if ((nc.resetAt || 0) > oldReset) dropBefore(nc.resetAt); ch = true;
+    }
+    return ch;
+  }
+  const take = (store, m) => {
+    for (const k in m) {
+      const r = m[k]; if (!r || typeof r !== 'object' || (r.u || 0) <= R0) continue;
+      const l = store[k]; if (!l || (r.u || 0) > (l.u || 0)) { store[k] = JSON.parse(JSON.stringify(r)); ch = true; }
+    }
+  };
+  if (id.startsWith('st-')) take(S.cards, b.c || {});
+  else if (id.startsWith('lg-')) take(S.sessions, b.s || {});
+  else if (id === 'nt') take(S.notes, b.n || {});
+  return ch;
+}
+function dropBefore(ts) {
+  for (const k in S.cards) if ((S.cards[k].u || 0) <= ts) delete S.cards[k];
+  for (const k in S.sessions) if ((S.sessions[k].u || 0) <= ts) delete S.sessions[k];
+}
+function markLocalNewer() {
+  const rv = (doc, key, k) => ((SY.remote[doc] || {})[key] || {})[k];
+  for (const k in S.cards) { const doc = docOfCard(k); if (!doc) continue; const r = rv(doc, 'c', k); if (!r || (S.cards[k].u || 0) > (r.u || 0)) S.dirty[doc] = (S.dirty[doc] || 0) + 1; }
+  for (const k in S.sessions) { const s = S.sessions[k]; const doc = 'lg-' + ymOf(s.st); const r = rv(doc, 's', k); if (!r || (s.u || 0) > (r.u || 0)) S.dirty[doc] = (S.dirty[doc] || 0) + 1; }
+  for (const k in S.notes) { const r = rv('nt', 'n', k); if (!r || (S.notes[k].u || 0) > (r.u || 0)) S.dirty.nt = (S.dirty.nt || 0) + 1; }
+  if ((S.cfg.u || 0) > ((SY.remote.cfg || {}).u || 0)) S.dirty.cfg = (S.dirty.cfg || 0) + 1;
+  saveLocal();
+}
+function buildDoc(id) {
+  if (id === 'cfg') return { v: 1, ...S.cfg };
+  if (id === 'nt') return { v: 1, n: S.notes };
+  if (id.startsWith('st-c')) {
+    const ch = +id.slice(4), c = {};
+    for (const k in S.cards) if (C[k] && C[k].ch === ch) c[k] = S.cards[k];
+    return { v: 1, c };
+  }
+  if (id.startsWith('lg-')) {
+    const ym = id.slice(3), s = {};
+    for (const k in S.sessions) if (ymOf(S.sessions[k].st) === ym) s[k] = S.sessions[k];
+    return { v: 1, s };
+  }
+  return null;
+}
+function flushSoon(ms = 1500) { clearTimeout(SY.ft); SY.ft = setTimeout(flush, ms); }
+async function flush() {
+  if (!SY.ready || SY.busy || SY.dead || !SY.col) return;
+  const ids = Object.keys(S.dirty);
+  if (!ids.length) { if (SY.state !== 'err') setSync('ok'); return; }
+  SY.busy = true; setSync('saving');
+  for (const id of ids) {
+    const ver = S.dirty[id]; const body = buildDoc(id);
+    if (!body) { delete S.dirty[id]; continue; }
+    try {
+      await SY.col.doc(id).set(body);
+      SY.remote[id] = body; if (S.dirty[id] === ver) delete S.dirty[id];
+    } catch (e) {
+      const c = e && e.code; SY.busy = false; saveLocal();
+      if (['invalid_argument', 'not_granted', 'revoked', 'capability_disabled', 'capability_removed', 'transform_error'].includes(c)) { SY.dead = true; setSync('local'); return; }
+      if (c === 'quota_exceeded') { setSync('full'); return; }
+      setSync('retry'); flushSoon(6000 + Math.random() * 6000); return;
+    }
+  }
+  SY.busy = false; saveLocal();
+  if (Object.keys(S.dirty).length) flushSoon(800); else setSync('ok');
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { try { localStorage.setItem(LS, JSON.stringify({ v: 1, s: S })); } catch (e) { } flush(); } });
+
+/* ───────── rendering: shared pieces ───────── */
+function srcChips(list) {
+  if (!list || !list.length) return '';
+  return '<div class="src">' + list.map(s => { const k = s[0]; return '林卓補'.includes(k) ? `<i class="tg" data-k="${k}">${k}</i>${esc(s.slice(1))}` : esc(s); }).join('　') + '</div>';
+}
+const kwChips = list => (list || []).map(k => `<span class="kw">${fmt(k)}</span>`).join('');
+function tableHTML(rows, hl = -1) {
+  if (!rows || !rows.length) return '';
+  const [h, ...b] = rows; const stack = h.length >= 3 ? ' class="stack"' : '';
+  return `<div class="scroll"><table${stack}><thead><tr>${h.map(x => `<th>${fmt(x)}</th>`).join('')}</tr></thead><tbody>${b.map((r, i) => `<tr${i === hl ? ' class="hl"' : ''}>${r.map(x => `<td>${fmt(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function figHTML(id, cap = true) {
+  const f = F[id]; if (!f) return '';
+  return `<figure class="figbox"><img src="${esc(f.src)}" alt="${esc('圖 ' + f.id + ' ' + f.title)}" width="${f.w}" height="${f.h}" loading="lazy" data-act="zoom" data-v="${esc(f.id)}">${cap ? `<figcaption><b>圖 ${esc(f.id)}</b> ${esc(f.title)}${f.hint ? `<br>考場畫法：${esc(f.hint)}` : ''}</figcaption>` : ''}</figure>`;
+}
+function itemsHTML(items) {
+  return (items || []).map(it => {
+    if (it.t === 'p') return it.x === '↓' || it.x === '→' ? `<p class="arrow">${esc(it.x)}</p>` : `<p>${fmt(it.x)}</p>`;
+    if (it.t === 'small') return `<p class="small">${fmt(it.x)}</p>`;
+    if (it.t === 'note') return `<div class="note">${fmt(it.x)}</div>`;
+    if (it.t === 'h') return `<h4>${fmt(it.x)}</h4>`;
+    if (it.t === 'table') return tableHTML(it.rows);
+    if (it.t === 'fig') return figHTML(it.id);
+    return '';
+  }).join('');
+}
+const conclHTML = (label, text) => text ? `<div class="concl"><b class="lb">${esc(label || '結論')}</b>${fmt(text)}</div>` : '';
+function skeletonHTML(q, withItems = false) {
+  return `<ol class="sk">${q.secs.map(s => `<li><span class="h">${fmt(s.h)}</span>${kwChips(s.kw)}${withItems ? itemsHTML(s.items) : s.items.filter(i => i.t === 'fig').map(i => `<div class="src">畫圖 ${esc(i.id)}：${esc(F[i.id] ? F[i.id].title : '')}</div>`).join('') + (s.items.some(i => i.t === 'table') ? '<div class="src">配一張比較表</div>' : '')}</li>`).join('')}</ol>`;
+}
+function keyOfRow(t, r) { const row = t.rows[r]; return t.key2 ? `${row[0]}・${row[1]}` : row[0]; }
+function rowCols(t) { return t.hdr.map((h, i) => [h, i]).filter(([h, i]) => i >= (t.key2 ? 2 : 1) && h !== '出處'); }
+function cardTitle(id) {
+  const c = C[id]; if (!c) return '';
+  if (c.d === 'q') { const q = Q[c.qid]; return `${yl(q)}｜${q.title}`; }
+  if (c.d === 's') { const q = Q[c.qid]; return `${yl(q)}｜${plain(q.secs[c.si].h)}`; }
+  if (c.d === 'f') return `圖 ${c.fig}｜${F[c.fig].title}`;
+  if (c.d === 't') { const t = T[c.tb]; return `${t.title}｜${plain(keyOfRow(t, c.r))}`; }
+  return plain(c.f).replace(/\n/g, ' ');
+}
+
+/* card faces */
+function cardHead(c) {
+  const q = c.qid ? Q[c.qid] : null;
+  const tags = [`<span class="deck">${DECK[c.d].n}</span>`, `<span class="chip">${esc(chName(c.ch))}</span>`];
+  if (q) tags.push(`<span class="chip">${esc(yl(q))}${q.pts !== 25 ? '・' + q.pts + ' 分' : ''}</span>`);
+  if (c.d === 'c' && c.ty) tags.push(`<span class="chip">${esc(c.ty)}</span>`);
+  const st = status(c.id); tags.push(`<span class="chip">${st === 'new' ? '新卡' : st === 'master' ? '已熟' : '複習'}</span>`);
+  return `<div class="fh">${tags.join('')}<button class="star" data-act="star" data-v="${c.id}" aria-pressed="${starred(c.id)}" aria-label="加星號">★</button></div>`;
+}
+function frontHTML(c) {
+  if (c.d === 'q') {
+    const q = Q[c.qid];
+    return `<div class="qtext">${fmt(q.q)}</div><p class="prompt">先在紙上寫出：前言 → 一、二、三…（一個面向一個大標題）→ 圖或表 → 結論。想好再翻面。</p>`;
+  }
+  if (c.d === 's') {
+    const q = Q[c.qid], s = q.secs[c.si];
+    const n = s.items.filter(i => i.t === 'p' && /^\d+\.|^（/.test(i.x)).length;
+    return `<p class="qmini">${esc(ylong(q))}：${esc(q.title)}</p><div class="big">${fmt(s.h)}</div><p class="prompt">這一段要寫哪些重點${n ? `（約 ${n} 點）` : ''}？${s.items.some(i => i.t === 'fig') ? '含一張圖。' : ''}${s.items.some(i => i.t === 'table') ? '含一張表。' : ''}</p>`;
+  }
+  if (c.d === 'f') {
+    const f = F[c.fig];
+    const used = f.qs.length ? f.qs.map(id => yl(Q[id])).join('、') : (f.pg ? '理解篇 ' + f.pg : '');
+    return `<div class="big">默畫 圖 ${esc(f.id)}<br>${esc(f.title)}</div><p class="prompt">${used ? '用於 ' + esc(used) + '。' : ''}在紙上畫出來：座標軸與單位、構造名稱或流程箭頭都要標。</p>`;
+  }
+  if (c.d === 't') {
+    const t = T[c.tb];
+    return `<p class="qmini">比較表｜${esc(t.title)}</p><div class="big">${fmt(keyOfRow(t, c.r))}</div><p class="prompt">回想：${rowCols(t).map(([h]) => esc(plain(h))).join('、')}</p>`;
+  }
+  return `<div class="big">${fmt(c.f)}</div>`;
+}
+function hintHTML(c) {
+  if (c.d === 'q') {
+    const q = Q[c.qid];
+    return `<div class="hint"><b>左欄關鍵字提示</b>${q.secs.map(s => { const m = s.h.match(/^[一二三四五六七八九十]+、/); return `<p>${m ? esc(m[0]) : '前言'} ${kwChips(s.kw) || '…'}</p>`; }).join('')}</div>`;
+  }
+  if (c.d === 's') { const s = Q[c.qid].secs[c.si]; return s.kw.length ? `<div class="hint"><b>關鍵字</b><br>${kwChips(s.kw)}</div>` : `<div class="hint">這段沒有關鍵字提示，直接想想看。</div>`; }
+  if (c.d === 'f') { const f = F[c.fig]; return `<div class="hint"><b>考場畫法</b><br>${esc(f.hint || '依圖名畫出主要構造與關係')}</div>`; }
+  if (c.d === 't') { const t = T[c.tb]; return `<div class="hint"><b>同一張表的其他列</b><br>${t.rows.map((r, i) => i === c.r ? '' : `<span class="kw">${fmt(keyOfRow(t, i))}</span>`).join('')}</div>`; }
+  return `<div class="hint">${esc(c.ty === '數字' ? '想想單位與範圍' : '先說出關鍵詞，再翻面核對')}</div>`;
+}
+function hasHint(c) { return c.d !== 'c'; }
+function backHTML(c, full) {
+  let h = '';
+  if (c.d === 'q') {
+    const q = Q[c.qid];
+    h += `<p class="qmini">${esc(ylong(q))}（${q.pts} 分）：${esc(q.title)}</p>`;
+    if (q.plan) h += `<div class="plan"><b>作答配置</b>${fmt(q.plan)}</div>`;
+    h += skeletonHTML(q, false);
+    h += conclHTML(q.cl, q.concl);
+    h += `<details class="more" ${full ? 'open' : ''}><summary>展開完整示範答案</summary><div class="secs">${q.secs.map(s => `<div class="sec"><h3>${fmt(s.h)}</h3>${itemsHTML(s.items)}${srcChips(s.src)}</div>`).join('')}</div></details>`;
+  } else if (c.d === 's') {
+    const q = Q[c.qid], s = q.secs[c.si];
+    h += `<p class="qmini">${esc(yl(q))}｜${fmt(s.h)}</p>${s.kw.length ? `<div>${kwChips(s.kw)}</div>` : ''}${itemsHTML(s.items)}${srcChips(s.src)}`;
+    h += `<p class="src"><a href="#q${q.id}">看整題示範答案 →</a></p>`;
+  } else if (c.d === 'f') {
+    const f = F[c.fig];
+    h += figHTML(f.id) + (f.qs.length ? `<p class="src">出現在：${f.qs.map(id => `<a href="#q${id}">${esc(yl(Q[id]))} ${esc(Q[id].short)}</a>`).join('、')}</p>` : '');
+  } else if (c.d === 't') {
+    const t = T[c.tb], row = t.rows[c.r];
+    h += `<p class="qmini">${esc(t.title)}｜${fmt(keyOfRow(t, c.r))}</p><dl class="rowd">${rowCols(t).map(([hh, i]) => `<dt>${fmt(hh)}</dt><dd>${fmt(row[i])}</dd>`).join('')}</dl>`;
+    const si = t.hdr.indexOf('出處');
+    h += si >= 0 && row[si] ? `<div class="src">${fmt(row[si])}</div>` : srcChips(t.src);
+    h += `<details class="more"><summary>看整張表</summary>${tableHTML([t.hdr, ...t.rows], c.r)}</details>`;
+  } else {
+    h += `<div class="big" style="font-size:17px;font-weight:500">${fmt(c.b)}</div>${c.src ? `<div class="src">出處：${fmt(c.src)}</div>` : ''}`;
+  }
+  const n = S.notes[c.id];
+  if (n && n.x) h += `<div class="note"><b>我的筆記</b><br>${esc(n.x).replace(/\n/g, '<br>')}</div>`;
+  return h;
+}
+
+/* ───────── views ───────── */
+let VIEWNAME = 'home';
+function setNav(name) {
+  for (const a of document.querySelectorAll('[data-nav]')) { if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+}
+function route() {
+  if (!D) return;
+  clearInterval(MOCKT);
+  const h = decodeURIComponent((location.hash || '#home').slice(1));
+  if (/^q\d{3}-\d$/.test(h) && Q[h.slice(1)]) { VIEWNAME = 'q'; setNav('bank'); renderQuestion(h.slice(1)); }
+  else if (h.startsWith('r') && R[h.slice(1)]) { VIEWNAME = 'r'; setNav('read'); renderPage(h.slice(1)); }
+  else {
+    const v = { home: renderHome, study: renderStudy, bank: renderBank, read: renderRead, log: renderLog, prefs: renderPrefs, mock: renderMock }[h] ? h : 'home';
+    VIEWNAME = v; setNav(v === 'mock' ? 'home' : v);
+    ({ home: renderHome, study: renderStudy, bank: renderBank, read: renderRead, log: renderLog, prefs: renderPrefs, mock: renderMock })[v]();
+  }
+}
+function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+function softRender() {
+  if (!D) return;
+  const ae = document.activeElement;
+  if (ae && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) return;
+  if (['home', 'log', 'bank', 'read', 'prefs'].includes(VIEWNAME)) { const y = scrollY; route(); scrollTo(0, y); }
+}
+
+/* home */
+function renderHome() {
+  const plan = dailyPlan(), agg = dayAgg(), today = dayNum(), td = agg[today] || { c: 0, n: 0 };
+  const all = D.cards.map(c => c.id), cnt = countBy(all);
+  const masterPct = Math.round(cnt.master / all.length * 100);
+  let exam = '';
+  if (S.cfg.exam) {
+    const [y, m, d] = S.cfg.exam.split('-').map(Number); const left = dayNum(new Date(y, m - 1, d)) - today;
+    exam = `<div class="hstat"><b>${left >= 0 ? left : 0}</b><span>天後考試<br>${esc(S.cfg.exam)}</span></div>`;
+  } else exam = `<div class="hstat"><b>—</b><span>考試日<br><button data-act="go" data-v="#prefs">設定考試日</button></span></div>`;
+  const resume = SES && !SES.finished && SES.i < SES.q.length ? `<div class="resume">上次練習還沒做完：${esc(SES.label)}（${SES.i}/${SES.q.length}）<button data-act="go" data-v="#study">繼續</button></div>` : '';
+  const headline = plan.ids.length
+    ? `今天 <em>${plan.due.length}</em> 張到期・<em>${plan.fresh.length}</em> 張新卡`
+    : (td.c ? '今天的卡片都複習完了' : '今天沒有到期的卡片');
+  // 40 question map
+  const years = [...new Set(D.questions.map(q => q.y))].sort();
+  let map = '<div class="qmap"><span></span>' + [1, 2, 3, 4].map(n => `<span class="ch">第${NUMS[n - 1]}題</span>`).join('');
+  for (const y of years) {
+    map += `<span class="yh">${y}</span>`;
+    for (let n = 1; n <= 4; n++) {
+      const q = D.questions.find(x => x.y === y && x.n === n); if (!q) { map += '<span></span>'; continue; }
+      const m = qMastery(q.id);
+      map += `<a class="qc" href="#q${q.id}" style="--m:${m.toFixed(2)}" ${m > .55 ? 'data-dark' : ''} title="${esc(ylong(q) + '：' + q.title)}"><b>${esc(q.short)}</b><small>${esc(chName(q.ch))}${q.pts !== 25 ? '・' + q.pts + '分' : ''}</small></a>`;
+    }
+  }
+  map += '</div>';
+  // quick practice
+  const weakN = all.filter(isWeak).length, starN = all.filter(starred).length;
+  const qk = [
+    ...DK.map(d => { const ids = D.cards.filter(c => c.d === d).map(c => c.id); const k = countBy(ids); return `<button class="qb" data-act="deck" data-v="${d}"><b><i class="dot" style="background:${DECK[d].c}"></i>${DECK[d].n}</b><span>${ids.length} 張・到期 ${k.due}・新 ${k.new}</span></button>`; }),
+    `<button class="qb" data-act="weak"><b>錯題本</b><span>${weakN} 張答錯或常忘的卡</span></button>`,
+    `<button class="qb" data-act="starred"><b>星號卡</b><span>${starN} 張</span></button>`,
+    `<button class="qb" data-act="ty" data-v="數字"><b>數字專練</b><span>必背數字與總表</span></button>`,
+    `<button class="qb" data-act="ty" data-v="易混淆"><b>易混淆對照</b><span>25 組名詞</span></button>`,
+  ].join('');
+  // chapters
+  const chs = CH.map(ch => {
+    const ids = D.cards.filter(c => c.ch === ch.n).map(c => c.id), k = countBy(ids), n = ids.length;
+    const qn = D.questions.filter(q => q.ch === ch.n).length;
+    return `<div class="chr"><h3>${ch.n ? ch.n + '　' : ''}${esc(ch.short)}<small>${qn ? qn + ' 題・' : ''}${n} 張・掌握 ${k.master}${k.due ? '・到期 ' + k.due : ''}</small></h3><div class="act"><button class="sbtn" data-act="chap" data-v="${ch.n}">練習</button></div><div class="bar" title="已掌握 ${k.master}、學習中 ${k.learn}、未學 ${k.new}"><i class="m" style="width:${k.master / n * 100}%"></i><i class="l" style="width:${k.learn / n * 100}%"></i></div></div>`;
+  }).join('');
+  VIEW.innerHTML = `
+<section class="hero"><div class="wrap">
+ <div><p class="kick">林業高考三級・林產學｜106–115 年 40 題・${D.cards.length} 張卡</p>
+  <h1>${headline}</h1>
+  <div class="row">${plan.ids.length ? `<button class="cta" data-act="daily">開始今日複習</button>` : `<button class="cta" data-act="more">再練 20 張新卡</button>`}<a class="ghost" href="#mock">模擬考</a><a class="ghost" href="#bank">查題目</a></div>${resume}
+ </div>
+ <div class="hstats">${exam}<div class="hstat"><b>${streak(agg)}</b><span>連續讀書天數<br>今天 ${td.c} 張</span></div><div class="hstat"><b>${masterPct}%</b><span>已掌握<br>${cnt.master} / ${all.length} 張</span></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2 class="sec">40 題地圖</h2><p class="lede">每格是一道考古題，顏色越深代表骨架與段落卡越熟。點進去看示範答案與練習。</p>
+ ${map}<div class="legend">未學 <i></i> 熟練</div>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2 class="sec">快速練習</h2><p class="lede">只練某一類卡片。評分一樣會記入進度。</p><div class="quick">${qk}</div>
+</div></section>
+<section class="band"><div class="wrap grid2">
+ <div><h2 class="sec">各章進度</h2><p class="lede">深綠＝已掌握（15 天以上不忘），淺綠＝學習中。</p><div class="chl">${chs}</div></div>
+ <div><h2 class="sec">最近 14 天</h2><p class="lede">每天複習張數，橘色為答「不會／模糊」的張數。</p>${actBars(agg, 14)}
+  <h2 class="sec" style="margin-top:26px">最近練習</h2>${sessList(sessionsArr().slice(0, 6))}<p><a href="#log">看全部紀錄 →</a></p></div>
+</div></section>
+<div class="wrap foot">內容依據《林產學終極大抄（106–115 年 40 題全解）》。出處標籤：<i class="tg" data-k="林">林</i>林務局《林產利用》、<i class="tg" data-k="卓">卓</i>卓志隆《木材科學與林產利用》、<i class="tg" data-k="補">補</i>課本未寫的補充資料。</div>`;
+}
+function actBars(agg, n) {
+  const today = dayNum(); let max = 1; const days = [];
+  for (let d = today - n + 1; d <= today; d++) { const a = agg[d] || { c: 0, ok: 0 }; days.push([d, a]); max = Math.max(max, a.c); }
+  return `<div class="acts">${days.map(([d, a]) => `<div title="${dayStr(d)}：${a.c} 張"><span>${a.c || ''}</span><i class="bad" style="height:${(a.c - a.ok) / max * 82}%"></i><i style="height:${a.ok / max * 82}%"></i></div>`).join('')}</div><div class="alab">${days.map(([d], i) => `<span>${i % 2 === 1 || n <= 7 ? mdStr(d) : ''}</span>`).join('')}</div>`;
+}
+function sessList(list) {
+  if (!list.length) return '<p class="empty">還沒有練習紀錄。完成第一輪複習後會出現在這裡。</p>';
+  return `<ul class="sl">${list.map(s => {
+    if (s.m === 'mock') { const mk = s.mk || {}; const sc = (mk.qs || []).reduce((a, x) => a + (+x.sc || 0), 0); return `<li><b>${esc(s.lb || '模擬考')}</b><span>${tStr(s.st)}</span><span class="g">自評 ${sc} 分・${durStr(s.dur || 0)}</span><span class="g">${(mk.qs || []).length} 題</span></li>`; }
+    const g = s.g || [0, 0, 0, 0];
+    return `<li><b>${esc(s.lb || '複習')}</b><span>${tStr(s.st)}</span><span class="g">${s.c || 0} 張（新 ${s.n || 0}）・${durStr(s.dur || 0)}</span><span class="rg"><i class="c1">${g[0]}</i><i class="c2">${g[1]}</i><i class="c3">${g[2]}</i><i class="c4">${g[3]}</i></span></li>`;
+  }).join('')}</ul>`;
+}
+
+/* study session */
+let SES = null;
+const LSS = 'lcx.ses';
+// the round in progress is kept on this device so closing the page does not lose your place
+function saveSes() { try { if (SES && !SES.finished) localStorage.setItem(LSS, JSON.stringify(SES)); else localStorage.removeItem(LSS); } catch (e) { } }
+function loadSes() {
+  try {
+    const x = JSON.parse(localStorage.getItem(LSS) || 'null');
+    if (x && Array.isArray(x.q) && dayNum(new Date(x.st)) === dayNum()) {
+      const q = x.q.filter(id => C[id]);
+      if (x.i < q.length) { SES = { ...x, q, flip: false, hint: false, full: false, undo: null, last: Date.now() }; return; }
+    }
+    localStorage.removeItem(LSS);
+  } catch (e) { }
+}
+function startSession(ids, mode, label) {
+  ids = [...new Set(ids)].filter(id => C[id]);
+  if (!ids.length) { toast('目前沒有符合條件的卡片'); return; }
+  SES = { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mode, label, q: ids, i: 0, flip: false, hint: false, full: false, st: Date.now(), act: 0, last: Date.now(), rq: {}, undo: null, done: [] };
+  saveSes();
+  go('#study');
+}
+function curCard() { return SES && SES.i < SES.q.length ? C[SES.q[SES.i]] : null; }
+function renderStudy() {
+  if (SES && SES.finished) { SES = null; saveSes(); }
+  if (!SES) {
+    const plan = dailyPlan();
+    VIEW.innerHTML = `<div class="study"><h2 class="sec">複習</h2><p class="lede">今天有 ${plan.due.length} 張到期、${plan.fresh.length} 張新卡。</p>
+<div class="row" style="margin-bottom:18px"><button class="cta" data-act="daily" ${plan.ids.length ? '' : 'disabled'}>開始今日複習</button><button class="sbtn" data-act="more">多學 20 張新卡</button></div>
+${customForm()}</div>`;
+    return;
+  }
+  const c = curCard();
+  if (!c) { renderDone(); return; }
+  const pct = SES.i / SES.q.length * 100;
+  const back = SES.flip;
+  const labels = ivLabels(c.id);
+  VIEW.innerHTML = `<div class="study">
+<div class="shead"><button class="xbtn" data-act="end">結束</button><div class="prog"><i style="width:${pct}%"></i></div><span class="cnt">${SES.i + 1} / ${SES.q.length}</span></div>
+<article class="fc ${back ? 'back' : ''}" id="fc" style="--dc:${DECK[c.d].c}" ${back ? '' : 'data-act="flip" role="button" tabindex="0" aria-label="翻面"'}>
+ ${cardHead(c)}
+ ${back ? backHTML(c, SES.full) : frontHTML(c) + (SES.hint ? hintHTML(c) : '')}
+</article>
+<div class="rbar">
+ ${back ? `<div class="rbtns">${['不會', '模糊', '會', '很熟'].map((t, i) => `<button class="rb${i + 1}" data-act="rate" data-v="${i + 1}">${t}<small>${labels[i]}</small></button>`).join('')}</div>`
+    : `<div class="fbtns">${hasHint(c) ? `<button class="bhint" data-act="hint" ${SES.hint ? 'disabled' : ''}>提示</button>` : ''}<button class="bflip" data-act="flip">翻面</button></div>`}
+ <div class="links"><button data-act="undo" ${SES.undo ? '' : 'disabled'}>復原上一張</button><button data-act="note" data-v="${c.id}">筆記</button><button data-act="skip">跳過</button></div>
+ <div class="keys">快捷鍵：空白鍵翻面・1 不會・2 模糊・3 會・4 很熟・H 提示・S 星號・Z 復原</div>
+</div></div>`;
+}
+function doFlip() {
+  if (!SES || SES.flip) return;
+  const el = $('#fc');
+  const finish = () => { SES.flip = true; renderStudy(); const n = $('#fc'); if (n) { n.classList.add('flipi'); } };
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('flipo'); setTimeout(finish, 130); } else finish();
+}
+function doRate(g) {
+  const c = curCard(); if (!c || !SES.flip) return;
+  const id = c.id, prev = S.cards[id] ? { ...S.cards[id] } : null, wasNew = isNew(id), now = Date.now();
+  const qBefore = SES.q.slice();
+  applyRate(id, g);
+  SES.act += Math.min(now - SES.last, 90000); SES.last = now;
+  const rec = S.sessions[SES.id] || (S.sessions[SES.id] = { id: SES.id, st: SES.st, m: SES.mode, lb: SES.label, c: 0, n: 0, g: [0, 0, 0, 0], dur: 0 });
+  rec.c++; if (wasNew) rec.n++; rec.g[g - 1]++; rec.et = now; rec.dur = Math.round(SES.act / 1000); rec.u = now;
+  touchSession(rec);
+  SES.undo = { id, prev, g, wasNew, i: SES.i, q: qBefore };
+  SES.done.push({ id, g });
+  if (g === 1) SES.q.splice(Math.min(SES.i + 4, SES.q.length), 0, id);
+  else if (g === 2 && wasNew && !SES.rq[id]) { SES.q.push(id); SES.rq[id] = 1; }
+  SES.i++; SES.flip = false; SES.hint = false; SES.full = false;
+  saveSes();
+  renderStudy(); scrollTo(0, 0);
+}
+function doUndo() {
+  const u = SES && SES.undo; if (!u) return;
+  const now = Date.now();
+  S.cards[u.id] = u.prev ? { ...u.prev, u: now } : { b: 0, d: dayNum(), n: 0, l: 0, r: 0, t: 0, s: 0, u: now };
+  touchCard(u.id);
+  const rec = S.sessions[SES.id];
+  if (rec) { rec.c = Math.max(0, rec.c - 1); if (u.wasNew) rec.n = Math.max(0, rec.n - 1); rec.g[u.g - 1] = Math.max(0, rec.g[u.g - 1] - 1); rec.u = now; touchSession(rec); }
+  SES.q = u.q; SES.i = u.i; SES.flip = true; SES.finished = false; SES.done.pop(); SES.undo = null;
+  saveSes();
+  renderStudy();
+}
+function renderDone() {
+  const rec = S.sessions[SES.id];
+  const g = rec ? rec.g : [0, 0, 0, 0];
+  const miss = [...new Set(SES.done.filter(x => x.g <= 2).map(x => x.id))];
+  const plan = dailyPlan();
+  VIEW.innerHTML = `<div class="study"><div class="done"><h2>這一輪完成了</h2><p class="lede">${esc(SES.label)}・${rec ? rec.c : 0} 張・${durStr(rec ? rec.dur : 0)}</p>
+<div class="tally"><div><b class="c1">${g[0]}</b>不會</div><div><b class="c2">${g[1]}</b>模糊</div><div><b class="c3">${g[2]}</b>會</div><div><b class="c4">${g[3]}</b>很熟</div></div>
+<div class="row" style="justify-content:center">${miss.length ? `<button class="cta" data-act="redo">把 ${miss.length} 張不熟的再看一次</button>` : ''}${plan.ids.length ? `<button class="sbtn pri" data-act="daily">繼續今日複習（${plan.ids.length}）</button>` : `<button class="sbtn pri" data-act="more">再學 20 張新卡</button>`}<button class="sbtn" data-act="go" data-v="#home">回首頁</button></div></div>
+${miss.length ? `<h2 class="sec">這次不熟的卡</h2><ul class="res">${miss.map(id => `<li><button data-act="peek" data-v="${id}"><b>${esc(cardTitle(id))}</b><span>${DECK[C[id].d].n}</span></button></li>`).join('')}</ul>` : ''}</div>`;
+  SES.miss = miss; SES.finished = true; saveSes();
+}
+function endSession() {
+  if (!SES) return;
+  if (SES.done.length) { SES.q = SES.q.slice(0, SES.i); renderDone(); }
+  else { SES = null; saveSes(); go('#home'); }
+}
+
+/* custom practice form */
+let CF = { decks: DK.slice(), chs: [], filter: 'mix', n: 30, order: 'path' };
+function customForm() {
+  return `<div class="panel"><h2 class="sec" style="font-size:19px">自訂練習</h2><p class="lede">挑卡片種類與章節，組一輪練習。</p>
+<form class="form" id="cform">
+<div class="f"><b>卡片種類</b><div class="checks">${DK.map(d => `<label><input type="checkbox" name="d" value="${d}" ${CF.decks.includes(d) ? 'checked' : ''}>${DECK[d].n}</label>`).join('')}</div></div>
+<div class="f"><b>章節（不選＝全部）</b><div class="checks">${CH.map(ch => `<label><input type="checkbox" name="ch" value="${ch.n}" ${CF.chs.includes(ch.n) ? 'checked' : ''}>${ch.n ? ch.n + ' ' : ''}${esc(ch.short)}</label>`).join('')}</div></div>
+<label class="f">範圍<select name="filter">${[['mix', '到期＋新卡'], ['due', '只複習到期'], ['new', '只學新卡'], ['all', '全部（不管到期）'], ['weak', '錯題本'], ['star', '星號卡']].map(([v, t]) => `<option value="${v}" ${CF.filter === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+<label class="f">張數<select name="n">${[10, 20, 30, 50, 100, 0].map(v => `<option value="${v}" ${CF.n === v ? 'selected' : ''}>${v || '不限'}</option>`).join('')}</select></label>
+<label class="f">順序<select name="order"><option value="path" ${CF.order === 'path' ? 'selected' : ''}>依章節路徑</option><option value="random" ${CF.order === 'random' ? 'selected' : ''}>隨機</option></select></label>
+<div><button class="cta" type="submit">開始練習</button></div></form></div>`;
+}
+function runCustom(form) {
+  const fd = new FormData(form);
+  CF = { decks: fd.getAll('d'), chs: fd.getAll('ch').map(Number), filter: fd.get('filter'), n: +fd.get('n'), order: fd.get('order') };
+  if (!CF.decks.length) { toast('至少選一種卡片'); return; }
+  let pool = D.cards.filter(c => CF.decks.includes(c.d) && (!CF.chs.length || CF.chs.includes(c.ch)));
+  let ids;
+  const f = CF.filter;
+  if (f === 'mix') ids = mix(dueIds(pool), pool.filter(c => isNew(c.id)).sort((a, b) => a.o - b.o).map(c => c.id));
+  else if (f === 'due') ids = dueIds(pool);
+  else if (f === 'new') ids = pool.filter(c => isNew(c.id)).sort((a, b) => a.o - b.o).map(c => c.id);
+  else if (f === 'weak') ids = pool.filter(c => isWeak(c.id)).map(c => c.id);
+  else if (f === 'star') ids = pool.filter(c => starred(c.id)).map(c => c.id);
+  else ids = pool.sort((a, b) => a.o - b.o).map(c => c.id);
+  if (CF.order === 'random') shuffle(ids);
+  if (CF.n) ids = ids.slice(0, CF.n);
+  const lab = `自訂：${CF.decks.map(d => DECK[d].n).join('、')}${CF.chs.length ? '｜第 ' + CF.chs.join('、') + ' 章' : ''}`;
+  startSession(ids, 'custom', lab);
+}
+
+/* bank: questions, figures, search */
+let BTAB = 'q', BGRP = 'ch', QMODE = 'full', SQ = '';
+function renderBank() {
+  const tabs = `<div class="seg" role="group">${[['q', '40 題'], ['f', '必畫圖'], ['s', '搜尋']].map(([v, t]) => `<button data-act="btab" data-v="${v}" aria-pressed="${BTAB === v}">${t}</button>`).join('')}</div>`;
+  let body = '';
+  if (BTAB === 'q') {
+    const qs = D.questions.slice();
+    const row = q => { const m = qMastery(q.id); return `<li><a href="#q${q.id}"><span class="yn">${esc(yl(q))}</span><span class="t">${esc(q.title)}<small>${esc(chName(q.ch))}・${q.pts} 分・${QCARDS[q.id].length} 張卡</small></span><span class="mini" title="熟練度 ${Math.round(m * 100)}%"><i style="width:${m * 100}%"></i></span></a></li>`; };
+    body = `<div class="seg" role="group"><button data-act="bgrp" data-v="ch" aria-pressed="${BGRP === 'ch'}">依章節</button><button data-act="bgrp" data-v="y" aria-pressed="${BGRP === 'y'}">依年度</button></div>`;
+    if (BGRP === 'ch') body += CH.filter(ch => qs.some(q => q.ch === ch.n)).map(ch => `<h3 class="grp">第 ${ch.n} 章　${esc(ch.name)}</h3><ul class="ql">${qs.filter(q => q.ch === ch.n).map(row).join('')}</ul>`).join('');
+    else body += [...new Set(qs.map(q => q.y))].sort((a, b) => b - a).map(y => `<h3 class="grp">${y} 年</h3><ul class="ql">${qs.filter(q => q.y === y).sort((a, b) => a.n - b.n).map(row).join('')}</ul>`).join('');
+  } else if (BTAB === 'f') {
+    body = `<p class="lede">考場「一題一圖表」。點圖放大；按下面按鈕把全部必畫圖練一輪。</p><p><button class="sbtn pri" data-act="deck" data-v="f">練習必畫圖</button></p><div class="figs">${Object.values(F).map(f => `<button data-act="zoom" data-v="${esc(f.id)}"><img src="${esc(f.src)}" alt="" loading="lazy"><span>圖 ${esc(f.id)} ${esc(f.title)}</span><small>${f.qs.map(id => esc(yl(Q[id]))).join('、') || esc(f.pg)}</small></button>`).join('')}</div>`;
+  } else {
+    body = `<form id="sform" role="search"><input type="search" name="q" value="${esc(SQ)}" placeholder="搜尋關鍵字，例如：FSP、CLT、碳權、熱處理" aria-label="搜尋"></form><div id="sres">${searchResults(SQ)}</div>`;
+  }
+  VIEW.innerHTML = `<div class="doc"><h1>題庫</h1>${tabs}${body}</div>`;
+  if (BTAB === 's') { const i = $('#sform input'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}
+let SIDX = null;
+function textOfItems(items) { return (items || []).map(i => i.t === 'table' ? i.rows.flat().join(' ') : i.t === 'fig' ? (F[i.id] ? F[i.id].title : '') : i.x).join(' '); }
+function buildIndex() {
+  SIDX = [];
+  for (const q of D.questions) SIDX.push({ k: 'q', id: q.id, t: `${yl(q)}｜${q.title}`, x: plain([q.title, q.q, q.plan, q.concl, ...q.secs.map(s => s.h + ' ' + s.kw.join(' ') + ' ' + textOfItems(s.items))].join(' ')) });
+  for (const c of D.cards) {
+    if (c.d === 'q' || c.d === 's') continue;
+    let x = '';
+    if (c.d === 'f') { const f = F[c.fig]; x = `${f.title} ${f.hint}`; }
+    else if (c.d === 't') { const t = T[c.tb]; x = `${t.title} ${t.hdr.join(' ')} ${t.rows[c.r].join(' ')}`; }
+    else x = `${c.f} ${c.b} ${c.src}`;
+    SIDX.push({ k: 'c', id: c.id, t: cardTitle(c.id), x: plain(x) });
+  }
+  for (const r of READ) SIDX.push({ k: 'r', id: r.code, t: `${r.code}｜${r.title}`, x: plain([r.title, r.sub, r.concl, ...r.blocks.map(b => b.kw.join(' ') + ' ' + textOfItems(b.items))].join(' ')) });
+}
+function searchResults(q) {
+  q = (q || '').trim(); if (!q) return '<p class="empty">輸入關鍵字，會同時搜尋 40 題示範答案、所有卡片與讀本。</p>';
+  if (!SIDX) buildIndex();
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = SIDX.filter(e => { const s = (e.t + ' ' + e.x).toLowerCase(); return terms.every(t => s.includes(t)); });
+  if (!hits.length) return '<p class="empty">找不到，換個關鍵字試試。</p>';
+  const snip = x => { const i = x.toLowerCase().indexOf(terms[0]); const a = Math.max(0, i - 24); let s = esc(x.slice(a, a + 90)); for (const t of terms) s = s.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`); return (a ? '…' : '') + s + '…'; };
+  const lab = { q: '考題', c: '卡片', r: '讀本' };
+  return `<p class="lede">${hits.length} 筆${hits.length > 60 ? '，只列前 60 筆' : ''}</p><ul class="res">${hits.slice(0, 60).map(e => `<li><button data-act="hit" data-k="${e.k}" data-v="${esc(e.id)}"><b>${esc(e.t)}</b><span>${lab[e.k]}${e.k === 'c' ? '・' + DECK[C[e.id].d].n : ''}｜${snip(e.x)}</span></button></li>`).join('')}</ul>`;
+}
+
+/* question page */
+function renderQuestion(id) {
+  const q = Q[id];
+  const list = D.questions.slice().sort((a, b) => a.y - b.y || a.n - b.n), k = list.indexOf(q);
+  const prev = list[k - 1], next = list[k + 1];
+  const qc = 'Q' + q.id, cnt = countBy(QCARDS[q.id]);
+  VIEW.innerHTML = `<div class="doc">
+<div class="crumb"><a href="#bank">題庫</a><span>›</span><span>第 ${q.ch} 章 ${esc(chName(q.ch))}</span><span>›</span><span>${esc(ylong(q))}・${q.pts} 分</span></div>
+<h1>${esc(q.title)}</h1>
+<div class="qbox">${fmt(q.q)}</div>
+${q.plan ? `<div class="plan"><b>作答配置</b>${fmt(q.plan)}</div>` : ''}
+<div class="row" style="margin:12px 0"><button class="sbtn pri" data-act="qpractice" data-v="${q.id}">練習本題 ${QCARDS[q.id].length} 張卡</button><button class="sbtn" data-act="star" data-v="${qc}" aria-pressed="${starred(qc)}">${starred(qc) ? '★ 已加星號' : '☆ 加星號'}</button><span class="chip">未學 ${cnt.new}・學習中 ${cnt.learn}・已熟 ${cnt.master}</span></div>
+<div class="seg" role="group"><button data-act="qmode" data-v="full" aria-pressed="${QMODE === 'full'}">完整答案</button><button data-act="qmode" data-v="sk" aria-pressed="${QMODE === 'sk'}">只看骨架</button></div>
+${QMODE === 'sk' ? skeletonHTML(q, false) : `<div class="secs">${q.secs.map(s => `<div class="sec"><h3>${fmt(s.h)}</h3>${s.kw.length ? `<div>${kwChips(s.kw)}</div>` : ''}${itemsHTML(s.items)}${srcChips(s.src)}</div>`).join('')}</div>`}
+${conclHTML(q.cl, q.concl)}
+<p class="src">依據：${esc(q.basis)}｜原書頁碼 ${q.pages.join('、')}（${esc(q.code)}）</p>
+<div class="pn">${prev ? `<a href="#q${prev.id}"><small>上一題</small>${esc(yl(prev))} ${esc(prev.short)}</a>` : '<span></span>'}${next ? `<a href="#q${next.id}"><small>下一題</small>${esc(yl(next))} ${esc(next.short)}</a>` : '<span></span>'}</div>
+</div>`;
+  scrollTo(0, 0);
+}
+
+/* reading */
+const KIND = { F: '前導', O: '總覽', C: '理解篇', R: '速記' };
+function renderRead() {
+  VIEW.innerHTML = `<div class="doc"><h1>讀本</h1><p class="lede">各章總覽、理解篇與考前速記。卡片背面看不懂時，回來這裡讀完整脈絡。</p>${CH.map(ch => { const ps = READ.filter(r => r.ch === ch.n); if (!ps.length) return ''; return `<h3 class="grp">第 ${ch.n} 章　${esc(ch.name)}</h3><ul class="ql">${ps.map(r => `<li><a href="#r${r.code}" style="grid-template-columns:64px minmax(0,1fr)"><span class="yn">${esc(r.code)}</span><span class="t">${esc(r.title)}<small>${KIND[r.kind]}${r.sub ? '・' + esc(r.sub) : ''}</small></span></a></li>`).join('')}</ul>`; }).join('')}</div>`;
+}
+function renderPage(code) {
+  const r = R[code], k = READ.indexOf(r), prev = READ[k - 1], next = READ[k + 1];
+  VIEW.innerHTML = `<div class="doc">
+<div class="crumb"><a href="#read">讀本</a><span>›</span><span>第 ${r.ch} 章 ${esc(chName(r.ch))}</span><span>›</span><span>${KIND[r.kind]} ${esc(r.code)}</span></div>
+<h1>${esc(r.title)}</h1>${r.sub ? `<p class="lede">${esc(r.sub)}</p>` : ''}
+${r.blocks.map(b => `<div class="rd"><div class="lc">${kwChips(b.kw)}${srcChips(b.src)}</div><div class="rc">${itemsHTML(b.items)}</div></div>`).join('')}
+${conclHTML(r.cl, r.concl)}
+<div class="pn">${prev ? `<a href="#r${prev.code}"><small>上一頁</small>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="#r${next.code}"><small>下一頁</small>${esc(next.title)}</a>` : '<span></span>'}</div></div>`;
+  scrollTo(0, 0);
+}
+
+/* log */
+function renderLog() {
+  const agg = dayAgg(), ss = sessionsArr(), all = D.cards.map(c => c.id), cnt = countBy(all);
+  const days = Object.keys(agg).filter(d => agg[d].c).length;
+  const tot = ss.reduce((a, s) => a + (s.c || 0), 0), dur = ss.reduce((a, s) => a + (s.dur || 0), 0);
+  const ok = Object.values(agg).reduce((a, x) => a + x.ok, 0);
+  const mocks = ss.filter(s => s.m === 'mock');
+  VIEW.innerHTML = `<div class="doc"><h1>學習紀錄</h1>
+<div class="hstats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:22px">${[[tot, '總複習張數'], [days, '讀書天數'], [durStr(dur), '累計時間'], [tot ? Math.round(ok / tot * 100) + '%' : '—', '答「會」以上'], [cnt.master, '已掌握張數'], [streak(agg), '連續天數']].map(([v, t]) => `<div class="hstat" style="background:var(--soft)"><b style="color:var(--gt)">${v}</b><span style="color:var(--mut)">${t}</span></div>`).join('')}</div>
+<h2 class="sec">最近 30 天</h2>${actBars30(agg)}
+<h2 class="sec" style="margin-top:26px">每次練習</h2><p class="lede">顏色數字依序為 不會／模糊／會／很熟 的張數。</p>${sessList(ss.filter(s => s.m !== 'mock').slice(0, 100))}
+<h2 class="sec" style="margin-top:26px">模擬考</h2>${mocks.length ? sessList(mocks) : '<p class="empty">還沒有模擬考紀錄。<a href="#mock">去考一次</a></p>'}
+</div>`;
+}
+function actBars30(agg) {
+  const today = dayNum(); let max = 1; const days = [];
+  for (let d = today - 29; d <= today; d++) { const a = agg[d] || { c: 0, ok: 0 }; days.push([d, a]); max = Math.max(max, a.c); }
+  return `<div class="acts" style="grid-template-columns:repeat(30,minmax(0,1fr));gap:2px">${days.map(([d, a]) => `<div title="${dayStr(d)}：${a.c} 張"><i class="bad" style="height:${(a.c - a.ok) / max * 90}%"></i><i style="height:${a.ok / max * 90}%"></i></div>`).join('')}</div><div class="alab" style="grid-template-columns:repeat(30,minmax(0,1fr));gap:2px">${days.map(([d], i) => `<span>${i % 5 === 4 ? mdStr(d) : ''}</span>`).join('')}</div>`;
+}
+
+/* prefs */
+function renderPrefs() {
+  const cfg = S.cfg;
+  VIEW.innerHTML = `<div class="doc"><h1>設定</h1>
+<form class="form" id="pform">
+<label class="f">考試日期<input type="date" name="exam" value="${esc(cfg.exam)}"><small>首頁會顯示倒數天數。</small></label>
+<label class="f">每天新卡上限<input type="number" name="newPerDay" min="0" max="200" step="5" value="${cfg.newPerDay}"><small>全部 ${D.cards.length} 張；每天 20 張約 ${Math.ceil(D.cards.length / 20)} 天學完一輪。</small></label>
+<label class="f">每天複習上限<input type="number" name="revCap" min="10" max="2000" step="10" value="${cfg.revCap}"></label>
+<div class="f"><b>今日複習包含的卡片</b><div class="checks">${DK.map(d => `<label><input type="checkbox" name="decks" value="${d}" ${cfg.decks.includes(d) ? 'checked' : ''}>${DECK[d].n}</label>`).join('')}</div></div>
+<label class="f">新卡出現順序<select name="order"><option value="path" ${cfg.order === 'path' ? 'selected' : ''}>依章節路徑（建議）</option><option value="skeleton" ${cfg.order === 'skeleton' ? 'selected' : ''}>考題骨架優先</option><option value="random" ${cfg.order === 'random' ? 'selected' : ''}>隨機</option></select><small>章節路徑：答題法 → 第 1 章 → …，每題先背骨架再背段落。骨架優先：先學完 40 題骨架與必畫圖，適合考前衝刺。</small></label>
+</form>
+<h2 class="sec" style="margin-top:30px">進度儲存</h2>
+<div class="panel"><p style="margin-top:0"><b>目前狀態：${esc(SYTXT[SY.state] || SY.state)}</b></p>
+<p class="hintx">${esc(storeText())}</p>
+<div class="row"><button class="sbtn pri" data-act="export">匯出備份</button><button class="sbtn" data-act="import">匯入備份</button></div></div>
+<h2 class="sec" style="margin-top:30px">重新開始</h2>
+<div class="panel"><p class="hintx" style="margin-top:0">清除所有卡片進度與練習紀錄（設定保留）。建議先匯出備份。</p><button class="sbtn danger" data-act="reset">清除全部進度…</button></div>
+</div>`;
+}
+function savePrefs(form) {
+  const fd = new FormData(form);
+  const n = Math.max(0, Math.min(200, Math.round(+fd.get('newPerDay') || 0)));
+  const rc = Math.max(10, Math.min(2000, Math.round(+fd.get('revCap') || 300)));
+  const decks = fd.getAll('decks');
+  S.cfg = { ...S.cfg, exam: fd.get('exam') || '', newPerDay: n, revCap: rc, decks: decks.length ? decks : S.cfg.decks, order: fd.get('order'), u: Date.now() };
+  markDirty('cfg'); toast('已儲存設定');
+}
+
+/* backup */
+async function doExport() {
+  const json = JSON.stringify({ app: 'lcx', v: 1, at: Date.now(), cards: S.cards, sessions: S.sessions, notes: S.notes, cfg: S.cfg });
+  const name = `linchan-cards-backup-${dayStr(dayNum())}.json`;
+  try {
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename: name, data: json }); toast('已匯出備份'); return; }
+  } catch (e) { }
+  if (!window.claude) {
+    // opened as a plain file or web page: a normal browser download works
+    try {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast('已匯出備份'); return;
+    } catch (e) { }
+  }
+  openModal(`<h2 class="sec">匯出備份</h2><p class="lede">複製下面整段文字，存到記事本或雲端硬碟。要還原時到「匯入備份」貼上。</p><textarea id="exjson" readonly>${esc(json)}</textarea><p><button class="sbtn pri" data-act="copyex">複製</button></p>`);
+}
+function doImportUI() {
+  openModal(`<h2 class="sec">匯入備份</h2><p class="lede">選擇匯出的 .json 檔，或把備份文字貼上。會與目前進度合併，同一張卡以較新的紀錄為準。</p><input type="file" id="imfile" accept=".json,application/json"><p class="lede" style="margin-top:12px">或貼上文字：</p><textarea id="imtext"></textarea><p><button class="sbtn pri" data-act="imgo">合併匯入</button></p>`);
+}
+function importJSON(txt) {
+  let j; try { j = JSON.parse(txt); } catch (e) { toast('看不懂這份備份'); return; }
+  if (!j || j.app !== 'lcx') { toast('這不是林產學字卡的備份'); return; }
+  let n = 0; const R0 = S.cfg.resetAt || 0;
+  const take = (store, m) => { for (const k in (m || {})) { const r = m[k]; if (!r || typeof r !== 'object') continue; const l = store[k]; if (!l || (r.u || 0) > (l.u || 0)) { store[k] = { ...r, u: Math.max(r.u || 0, R0 + 1) }; n++; } } };
+  take(S.cards, j.cards); take(S.sessions, j.sessions); take(S.notes, j.notes);
+  if (j.cfg && (j.cfg.u || 0) > (S.cfg.u || 0)) S.cfg = { ...DEFCFG, ...j.cfg, resetAt: S.cfg.resetAt, u: Date.now() };
+  for (let ch = 0; ch < CH.length; ch++) S.dirty['st-c' + ch] = (S.dirty['st-c' + ch] || 0) + 1;
+  for (const s of Object.values(S.sessions)) S.dirty['lg-' + ymOf(s.st)] = 1;
+  S.dirty.nt = 1; S.dirty.cfg = 1; saveLocal(); flushSoon(300);
+  closeModal(); toast(`已合併 ${n} 筆紀錄`); route();
+}
+function doReset() {
+  openModal(`<h2 class="sec">清除全部進度？</h2><p>所有卡片的熟練度、星號、筆記與練習紀錄都會刪除，其他裝置同步後也會清空。這個動作無法復原。</p><div class="row"><button class="sbtn danger" data-act="resetgo">確定清除</button><button class="sbtn" data-act="mclose">取消</button></div>`);
+}
+function resetGo() {
+  const now = Date.now();
+  const logs = new Set([...Object.keys(SY.remote).filter(k => k.startsWith('lg-')), ...Object.values(S.sessions).map(s => 'lg-' + ymOf(s.st))]);
+  S.cards = {}; S.sessions = {}; S.notes = {}; S.cfg = { ...S.cfg, resetAt: now, u: now }; SES = null; saveSes();
+  for (let ch = 0; ch < CH.length; ch++) S.dirty['st-c' + ch] = 1;
+  for (const l of logs) S.dirty[l] = 1;
+  S.dirty.nt = 1; S.dirty.cfg = 1; saveLocal(); flushSoon(200);
+  closeModal(); toast('已清除進度'); go('#home');
+}
+
+/* mock exam */
+let MK = null, MOCKT = null;
+const CKL = ['題目每個面向都有一個大標題', '層級只用 一、→ 1. →（1）', '至少一張圖或表', '關鍵名詞附英文', '寫出 2–3 個關鍵數字', '因果用 → 串起來', '前言、結論各 2–3 行，結論扣永續／淨零／循環經濟', '這題在 30 分鐘內寫完'];
+function loadMock() { try { MK = JSON.parse(localStorage.getItem('lcx.mock') || 'null'); } catch (e) { MK = null; } }
+function saveMock() { try { if (MK) localStorage.setItem('lcx.mock', JSON.stringify(MK)); else localStorage.removeItem('lcx.mock'); } catch (e) { } }
+function mockLeft() { const used = (MK.pausedAt || Date.now()) - MK.st - MK.pz; return Math.max(0, MK.lim - Math.floor(used / 1000)); }
+function renderMock() {
+  if (!MK) {
+    const years = [...new Set(D.questions.map(q => q.y))].sort((a, b) => b - a);
+    VIEW.innerHTML = `<div class="doc"><h1>模擬考</h1><p class="lede">比照正式考試：2 小時 4 題，每題約 30 分鐘。在紙上作答，寫完再按「對答案」，用檢查表自評並給分。成績會存進紀錄。</p>
+<h2 class="sec">選一個年度</h2><div class="years">${years.map(y => { const done = sessionsArr().some(s => s.m === 'mock' && s.mk && s.mk.y === y); return `<button data-act="mockgo" data-v="${y}">${y}${done ? '<br><small style="font-weight:400;font-size:12px">考過</small>' : ''}</button>`; }).join('')}</div>
+<p style="margin-top:16px"><button class="cta" data-act="mockgo" data-v="mix">隨機 4 題（不同章節）</button></p></div>`;
+    return;
+  }
+  const left = mockLeft();
+  VIEW.innerHTML = `<div class="doc"><div class="row" style="justify-content:space-between"><div><p class="kick" style="color:var(--mut)">${esc(MK.lb)}</p><div class="timer" id="mtimer">${clock(left)}</div></div>
+<div class="row"><button class="sbtn" data-act="mockpause">${MK.pausedAt ? '繼續計時' : '暫停'}</button><button class="sbtn pri" data-act="mockend">交卷</button></div></div>
+<p class="lede">建議節奏：開考先替 4 題各列 3–5 個大標題（5 分鐘）→ 每題審題 2 分鐘、寫 23 分鐘、檢查 3 分鐘。</p>
+${MK.qs.map((id, i) => { const q = Q[id], a = MK.ans[id] || {}; return `<div class="mq"><h3>第${NUMS[i]}題（${q.pts} 分）<span class="chip" style="margin-inline-start:8px">${esc(ylong(q))}・${esc(chName(q.ch))}</span></h3><div class="qbox" style="font-size:16px">${fmt(q.q)}</div>
+${a.open ? `<div class="ans">${q.plan ? `<div class="plan"><b>作答配置</b>${fmt(q.plan)}</div>` : ''}${skeletonHTML(q, false)}${conclHTML(q.cl, q.concl)}<p><a href="#q${q.id}" target="_self">看完整示範答案</a></p>
+<div class="ckl">${CKL.map((t, k) => `<label><input type="checkbox" data-act="mockck" data-v="${id}" data-k="${k}" ${(a.ck || []).includes(k) ? 'checked' : ''}>${t}</label>`).join('')}</div>
+<label class="f" style="display:grid;gap:6px;max-width:240px;font-weight:700">自評分數（0–${q.pts}）<input type="number" min="0" max="${q.pts}" step="1" value="${a.sc ?? ''}" data-mocksc="${id}"></label></div>`
+      : `<p style="margin-top:10px"><button class="sbtn" data-act="mockopen" data-v="${id}">寫完了，對答案</button></p>`}</div>`; }).join('')}
+</div>`;
+  MOCKT = setInterval(() => { const el = $('#mtimer'); if (!el || !MK) { clearInterval(MOCKT); return; } const l = mockLeft(); el.textContent = clock(l); if (l <= 0 && !MK.warned) { MK.warned = 1; saveMock(); toast('時間到！請停筆，接著對答案自評'); } }, 1000);
+}
+const clock = s => `${Math.floor(s / 3600)}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+function mockStart(v) {
+  let qs, lb;
+  if (v === 'mix') {
+    const byCh = {}; for (const q of shuffle(D.questions.slice())) if (!byCh[q.ch]) byCh[q.ch] = q;
+    qs = shuffle(Object.values(byCh)).slice(0, 4).map(q => q.id); lb = '模擬考：隨機 4 題';
+  } else { const y = +v; qs = D.questions.filter(q => q.y === y).sort((a, b) => a.n - b.n).map(q => q.id); lb = `模擬考：${y} 年`; }
+  MK = { id: 'm' + Date.now().toString(36), y: v === 'mix' ? 'mix' : +v, qs, lb, st: Date.now(), lim: 7200, pz: 0, pausedAt: null, ans: {} };
+  saveMock(); route(); scrollTo(0, 0);
+}
+function mockEnd() {
+  const now = Date.now(); const used = Math.round(((MK.pausedAt || now) - MK.st - MK.pz) / 1000);
+  const rec = { id: MK.id, st: MK.st, et: now, m: 'mock', lb: MK.lb, c: 0, n: 0, g: [0, 0, 0, 0], dur: used, u: now, mk: { y: MK.y, qs: MK.qs.map(id => ({ id, sc: MK.ans[id] && MK.ans[id].sc != null ? +MK.ans[id].sc : null, ck: (MK.ans[id] && MK.ans[id].ck || []).length })) } };
+  S.sessions[rec.id] = rec; touchSession(rec);
+  const total = rec.mk.qs.reduce((a, x) => a + (x.sc || 0), 0), full = MK.qs.reduce((a, id) => a + Q[id].pts, 0);
+  const weakQ = MK.qs.filter(id => { const a = MK.ans[id] || {}; return a.sc == null || a.sc < Q[id].pts * .6; });
+  MK = null; saveMock();
+  VIEW.innerHTML = `<div class="study"><div class="done"><h2>交卷完成</h2><p class="lede">${esc(rec.lb)}・用時 ${durStr(used)}</p><div class="tally" style="grid-template-columns:1fr"><div><b>${total} / ${full}</b>自評總分</div></div>
+<div class="row" style="justify-content:center">${weakQ.length ? `<button class="cta" data-act="qlist" data-v="${weakQ.join(',')}">練習沒把握的 ${weakQ.length} 題骨架卡</button>` : ''}<button class="sbtn" data-act="go" data-v="#log">看紀錄</button><button class="sbtn" data-act="go" data-v="#home">回首頁</button></div></div></div>`;
+}
+
+/* modal */
+function openModal(html) {
+  const m = $('#modal'); m.innerHTML = `<div class="modal" data-act="mback"><div role="dialog" aria-modal="true"><button class="mx" data-act="mclose" aria-label="關閉">✕</button>${html}</div></div>`;
+  const b = m.querySelector('.mx'); b && b.focus();
+}
+function closeModal() { $('#modal').innerHTML = ''; }
+function peek(id) {
+  const c = C[id]; if (!c) return;
+  openModal(`<div class="fc back" style="--dc:${DECK[c.d].c};box-shadow:none">${cardHead(c)}${frontHTML(c)}<div class="ans">${backHTML(c, false)}</div></div><div class="row" style="margin-top:12px"><button class="sbtn pri" data-act="one" data-v="${id}">練習這張</button><button class="sbtn" data-act="note" data-v="${id}">筆記</button></div>`);
+}
+function noteUI(id) {
+  const n = S.notes[id];
+  openModal(`<h2 class="sec">我的筆記</h2><p class="lede">${esc(cardTitle(id))}</p><textarea id="ntext" placeholder="寫下自己的口訣、容易錯的地方…">${esc(n ? n.x : '')}</textarea><p><button class="sbtn pri" data-act="nsave" data-v="${id}">儲存</button></p>`);
+}
+
+/* ───────── events ───────── */
+const ACT = {
+  go: v => go(v),
+  daily: () => { const p = dailyPlan(); startSession(p.ids, 'daily', '今日複習'); },
+  more: () => { const pool = D.cards.filter(c => S.cfg.decks.includes(c.d)); startSession(newIds(pool, 20), 'more', '加學新卡'); },
+  deck: v => { const pool = D.cards.filter(c => c.d === v); startSession(mix(dueIds(pool), newIds(pool, 20)), 'deck', DECK[v].n); },
+  chap: v => { const ch = +v, pool = D.cards.filter(c => c.ch === ch && S.cfg.decks.includes(c.d)); startSession(mix(dueIds(pool), pool.filter(c => isNew(c.id)).sort((a, b) => a.o - b.o).slice(0, 20).map(c => c.id)), 'chap', `第 ${ch} 章 ${chName(ch)}`); },
+  weak: () => startSession(shuffle(D.cards.filter(c => isWeak(c.id)).map(c => c.id)), 'weak', '錯題本'),
+  starred: () => startSession(D.cards.filter(c => starred(c.id)).map(c => c.id), 'star', '星號卡'),
+  ty: v => { const ids = D.cards.filter(c => c.ty === v || (v === '數字' && c.d === 't' && T[c.tb].mode === 'num')); const pool = ids; startSession(mix(dueIds(pool), pool.filter(c => isNew(c.id)).map(c => c.id)), 'ty', v === '數字' ? '數字專練' : '易混淆對照'); },
+  qpractice: v => startSession(QCARDS[v].slice().sort((a, b) => C[a].o - C[b].o), 'q', `練習 ${yl(Q[v])} ${Q[v].short}`),
+  qlist: v => startSession(v.split(',').map(id => 'Q' + id), 'q', '模擬考後複習'),
+  one: v => { closeModal(); startSession([v], 'one', cardTitle(v).slice(0, 24)); },
+  redo: () => { const m = SES.miss || []; startSession(m, 'redo', '再看不熟的卡'); },
+  flip: () => doFlip(),
+  hint: () => { if (SES && !SES.flip) { SES.hint = true; renderStudy(); } },
+  rate: v => doRate(+v),
+  undo: () => doUndo(),
+  skip: () => { if (!SES) return; const id = SES.q.splice(SES.i, 1)[0]; SES.q.push(id); if (SES.q.length === 1) toast('只剩這一張'); SES.flip = false; SES.hint = false; saveSes(); renderStudy(); },
+  end: () => endSession(),
+  star: (v, el) => { const on = toggleStar(v); el.setAttribute('aria-pressed', !!on); if (VIEWNAME === 'q') route(); toast(on ? '已加星號' : '已取消星號'); },
+  note: v => noteUI(v),
+  nsave: v => { const x = ($('#ntext') || {}).value || ''; S.notes[v] = { x: x.trim(), u: Date.now() }; markDirty('nt'); closeModal(); toast('筆記已儲存'); if (VIEWNAME === 'study' && SES && SES.flip) renderStudy(); },
+  peek: v => peek(v),
+  zoom: v => { const f = F[v]; if (f) openModal(`<h2 class="sec">圖 ${esc(f.id)} ${esc(f.title)}</h2>${f.hint ? `<p class="lede">考場畫法：${esc(f.hint)}</p>` : ''}<img class="zoom" src="${esc(f.src)}" alt="">${f.qs.length ? `<p class="src">出現在：${f.qs.map(id => `<a href="#q${id}">${esc(yl(Q[id]))} ${esc(Q[id].short)}</a>`).join('、')}</p>` : ''}<p><button class="sbtn pri" data-act="one" data-v="F${esc(f.id)}">練習默畫這張</button></p>`); },
+  btab: v => { BTAB = v; renderBank(); },
+  bgrp: v => { BGRP = v; renderBank(); },
+  qmode: v => { QMODE = v; const y = scrollY; route(); scrollTo(0, y); },
+  hit: (v, el) => { const k = el.dataset.k; if (k === 'q') go('#q' + v); else if (k === 'r') go('#r' + v); else peek(v); },
+  mclose: () => closeModal(),
+  mback: (v, el, e) => { if (e.target === el) closeModal(); },
+  export: () => doExport(),
+  import: () => doImportUI(),
+  imgo: () => { const f = $('#imfile'); const t = $('#imtext'); if (f && f.files && f.files[0]) { const r = new FileReader(); r.onload = () => importJSON(String(r.result)); r.readAsText(f.files[0]); } else if (t && t.value.trim()) importJSON(t.value); else toast('請先選檔案或貼上文字'); },
+  copyex: async () => { const t = $('#exjson'); try { await navigator.clipboard.writeText(t.value); toast('已複製'); } catch (e) { t.select(); toast('請長按或 Ctrl+C 複製'); } },
+  reset: () => doReset(),
+  resetgo: () => resetGo(),
+  'sync-info': () => openModal(`<h2 class="sec">進度儲存</h2><p><b>${esc(SYTXT[SY.state])}</b></p><p class="lede">${esc(storeText())}</p><p><a href="#prefs" data-act="mclose">到設定 →</a></p>`),
+  mockgo: v => mockStart(v),
+  mockopen: v => { MK.ans[v] = { ...(MK.ans[v] || {}), open: 1 }; saveMock(); const y = scrollY; renderMock(); scrollTo(0, y); },
+  mockck: (v, el) => { const a = MK.ans[v] || (MK.ans[v] = {}); const k = +el.dataset.k; a.ck = (a.ck || []).filter(x => x !== k); if (el.checked) a.ck.push(k); saveMock(); },
+  mockpause: () => { if (MK.pausedAt) { MK.pz += Date.now() - MK.pausedAt; MK.pausedAt = null; } else MK.pausedAt = Date.now(); saveMock(); clearInterval(MOCKT); renderMock(); },
+  mockend: () => { clearInterval(MOCKT); mockEnd(); },
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  if (a === 'mback' && e.target !== el) return;
+  if (el.tagName === 'A' && a === 'mclose') { closeModal(); return; }
+  if (el.type === 'checkbox' && a !== 'mockck') return;
+  if (ACT[a]) { if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') e.preventDefault(); ACT[a](el.dataset.v, el, e); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'cform') runCustom(e.target);
+  if (e.target.id === 'sform') { SQ = e.target.q.value; $('#sres').innerHTML = searchResults(SQ); }
+  if (e.target.id === 'pform') savePrefs(e.target);
+});
+let sT;
+document.addEventListener('input', e => {
+  if (e.target.closest('#sform')) { clearTimeout(sT); sT = setTimeout(() => { SQ = e.target.value; const r = $('#sres'); if (r) r.innerHTML = searchResults(SQ); }, 180); }
+  if (e.target.dataset.mocksc && MK) { const id = e.target.dataset.mocksc; MK.ans[id] = { ...(MK.ans[id] || {}), sc: e.target.value === '' ? null : Math.max(0, Math.min(Q[id].pts, +e.target.value)) }; saveMock(); }
+});
+document.addEventListener('change', e => { if (e.target.closest('#pform')) savePrefs(e.target.closest('#pform')); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#modal').innerHTML) { closeModal(); return; }
+  if (VIEWNAME !== 'study' || !SES || $('#modal').innerHTML) return;
+  const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if ((k === ' ' || k === 'enter') && !SES.flip && curCard()) { e.preventDefault(); doFlip(); }
+  else if (['1', '2', '3', '4'].includes(k) && SES.flip) { e.preventDefault(); doRate(+k); }
+  else if (k === 'h' && curCard() && !SES.flip) { SES.hint = true; renderStudy(); }
+  else if (k === 's' && curCard()) { const id = curCard().id; const on = toggleStar(id); const b = $('#fc .star'); if (b) b.setAttribute('aria-pressed', !!on); toast(on ? '已加星號' : '已取消星號'); }
+  else if (k === 'z' && SES.undo) doUndo();
+});
+addEventListener('hashchange', route);
+
+/* ───────── boot ───────── */
+loadLocal(); loadMock();
+setSync('local');
+if (MODE === 'pwa' && 'serviceWorker' in navigator) {
+  // the installable build keeps every file on the device, so it opens with no connection
+  navigator.serviceWorker.register('sw.js').catch(() => { });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+}
+loadData().then(d => {
+  D = d; index(); loadSes(); route(); initSync();
+  if (!lsOK) { if (MODE !== 'web') setSync('nostore'); toast(MODE === 'web' ? '這個瀏覽器不允許本機儲存，請保持登入以同步進度' : '這個開啟方式無法儲存進度，請改用 Chrome 或 Safari 開啟', 6000); }
+  // fetch every figure once, so the app keeps working if the connection drops later
+  setTimeout(() => { for (const f of Object.values(F)) if (!String(f.src).startsWith('data:')) { const im = new Image(); im.src = f.src; } }, 4000);
+}).catch(err => {
+  VIEW.innerHTML = `<div class="loading">題庫載入失敗（${esc(err.message)}）。請重新整理頁面。</div>`;
+});
+}
+</script>
+</body>
+</html>
